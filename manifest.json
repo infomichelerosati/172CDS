@@ -1,0 +1,23 @@
+{
+  "name": "Guida Operativa Art. 172 CdS",
+  "short_name": "Guida Art. 172",
+  "description": "Progressive Web App per la guida all'applicazione dell'Art. 172 del Codice della Strada.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f4f6",
+  "theme_color": "#1f2937",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
+

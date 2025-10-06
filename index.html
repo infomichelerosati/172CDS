@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida Art. 172 CdS</title>
+    <!-- Collegamenti per PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1f2937">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Grigio più chiaro */
+        }
+        .card {
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .choice-button, .radio-label {
+            transition: all 0.2s;
+        }
+        .choice-button:hover, .radio-label:hover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        input[type="radio"] {
+            display: none;
+        }
+        input[type="radio"]:checked + .radio-label {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        }
+        .step-title {
+            border-bottom: 3px solid #3b82f6;
+        }
+        .info-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.1rem;
+            height: 1.1rem;
+            border-radius: 50%;
+            background-color: #9ca3af;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            flex-shrink: 0;
+        }
+        .info-icon:hover { background-color: #3b82f6; }
+        .norma-icon {
+            background-color: #4b5563;
+            font-style: normal;
+        }
+        .norma-icon:hover { background-color: #1d4ed8; }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            animation: modalFadeIn 0.3s;
+        }
+        @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            position: relative;
+        }
+        .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            border: 1px solid #d1d5db;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .close-button {
+            position: absolute;
+            top: 0.75rem;
+            right: 1rem;
+            color: #9ca3af;
+            font-size: 1.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .close-button:hover { color: #1f2937; }
+        .hidden { display: none; }
+
+        /* Stile per il box "Powered By" */
+        .powered-by-box {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 5px 10px;
+            background-color: transparent; /* Sfondo completamente trasparente */
+            z-index: 9999;
+            border: none; /* Nessun bordo */
+            box-shadow: none; /* Nessuna ombra */
+        }
+        .powered-by-text {
+            font-size: 10px; /* Carattere piccolo */
+            font-weight: 500;
+            animation: color-cycle 8s infinite linear, pulse 2s infinite ease-in-out;
+            /* Aggiunge una leggera ombra per migliorare la leggibilità su qualsiasi sfondo */
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes color-cycle {
+            0%   { color: #3b82f6; } /* Blu */
+            25%  { color: #8b5cf6; } /* Viola */
+            50%  { color: #ec4899; } /* Rosa */
+            75%  { color: #f97316; } /* Arancione */
+            100% { color: #3b82f6; } /* Ritorno al Blu */
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="powered-by-box">
+        <span class="powered-by-text">Powered By Michele Rosati</span>
+    </div>
+
+    <div class="card max-w-2xl mx-auto p-6 md:p-8 bg-white rounded-2xl shadow-lg">
+        <div class="flex items-center pb-4 mb-6 border-b border-gray-200">
+            <div class="mr-4 flex-shrink-0">
+                <svg class="w-14 h-14 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286Zm0 13.036h.008v.008h-.008v-.008Z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-extrabold text-gray-800">Guida Operativa Art. 172 CdS</h1>
+                <p class="text-gray-500">Uso dei sistemi di ritenuta (Agg. 2025)</p>
+            </div>
+        </div>
+
+        <div id="wizard">
+            <!-- Step 0: Tipo Veicolo -->
+            <div id="step-0" class="step">
+                <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Fase 1: Tipo di Veicolo</h2>
+                <div class="space-y-4">
+                    <input type="radio" id="tipoVeicoloM1N1" name="tipoVeicolo" value="autovettura" onclick="handleStep(0, this.value)">
+                    <label for="tipoVeicoloM1N1" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                            <strong class="text-lg text-gray-800">Autovettura (M1) / Furgone Leggero (N1)</strong>
+                            <p class="text-gray-600">Caso standard per veicoli dotati di cinture.</p>
+                        </div>
+                    </label>
+
+                    <input type="radio" id="tipoVeicoloM2N2" name="tipoVeicolo" value="commerciale" onclick="handleStep(0, this.value)">
+                    <label for="tipoVeicoloM2N2" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                             <strong class="flex items-center text-lg text-gray-800">
+                                Autobus / Veicolo Commerciale
+                                <span class="info-icon !bg-blue-500 ml-auto" onclick="event.stopPropagation(); showInfoModal('veicoliCommerciali')">i</span>
+                            </strong>
+                            <p class="text-gray-600">(Cat. M2, M3, N2, N3) con cinture installate.</p>
+                        </div>
+                    </label>
+
+                     <input type="radio" id="tipoVeicoloStorico" name="tipoVeicolo" value="storico" onclick="handleStep(0, this.value)">
+                    <label for="tipoVeicoloStorico" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                             <strong class="flex items-center text-lg text-gray-800">
+                                Veicolo Storico (senza cinture)
+                                <span class="info-icon !bg-orange-500 ml-auto" onclick="event.stopPropagation(); showInfoModal('veicoloStorico')">!</span>
+                            </strong>
+                            <p class="text-gray-600">Veicolo d'epoca sprovvisto di dispositivi all'origine.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Step 0-bis: Proprietario -->
+             <div id="step-0-bis" class="step hidden">
+                <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Fase 2: Conducente e Proprietario</h2>
+                 <div class="p-4 bg-gray-50 border rounded-lg">
+                    <label class="font-semibold text-gray-800 flex items-center">
+                        Il conducente è anche il proprietario del veicolo?
+                        <span class="info-icon" onclick="showInfoModal('proprietarioObbligato')">i</span>
+                    </label>
+                    <div class="flex gap-4 mt-3">
+                        <button class="w-full py-3 px-4 rounded-lg bg-blue-100 text-blue-700 font-bold border border-blue-200 hover:bg-blue-200" onclick="handleStep('0-bis', 'si')">SÌ</button>
+                        <button class="w-full py-3 px-4 rounded-lg bg-gray-200 text-gray-700 font-bold border border-gray-300 hover:bg-gray-300" onclick="handleStep('0-bis', 'no')">NO</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Soggetto (Veicolo con cinture) -->
+            <div id="step-1" class="step hidden">
+                <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4 flex items-center">
+                    <span>Fase 3: Chi ha commesso l'infrazione?</span>
+                    <span class="info-icon ml-auto" onclick="showInfoModal('esenzioni')">i</span>
+                </h2>
+                <div class="space-y-4">
+                    <button class="choice-button w-full p-4 border rounded-lg text-left" onclick="handleStep(1, 'conducente')">
+                        <strong class="text-lg text-gray-800">Il Conducente</strong>
+                        <p class="text-gray-600">Il guidatore del veicolo non utilizza la cintura.</p>
+                    </button>
+                    <button class="choice-button w-full p-4 border rounded-lg text-left" onclick="handleStep(1, 'passeggero')">
+                        <strong class="text-lg text-gray-800">Un Passeggero</strong>
+                        <p class="text-gray-600">Un passeggero maggiorenne o minorenne non è assicurato.</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2 (Passeggero): Età e Responsabilità -->
+            <div id="step-2" class="step hidden">
+                <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Fase 4: Dettagli sul Passeggero</h2>
+                <div class="space-y-4">
+                    <input type="radio" id="passMaggiorenne" name="tipoPasseggero" value="maggiorenne" onclick="handleStep(2, this.value)">
+                    <label for="passMaggiorenne" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                            <strong class="text-lg text-gray-800">Passeggero Maggiorenne</strong>
+                            <p class="text-gray-600">La persona è responsabile per sé stessa.</p>
+                        </div>
+                    </label>
+                    <input type="radio" id="passMinorenne" name="tipoPasseggero" value="minorenne" onclick="handleStep(2, this.value)">
+                    <label for="passMinorenne" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                            <strong class="text-lg text-gray-800">Passeggero Minorenne</strong>
+                            <p class="text-gray-600">È necessario identificare il responsabile della sua sorveglianza.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Step 2-bis (Minorenne): Responsabilità -->
+            <div id="step-2-bis" class="step hidden">
+                <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Fase 4.1: Chi è responsabile del minore? <span class="info-icon" onclick="showInfoModal('responsabilitaMinore')">i</span></h2>
+                 <div class="space-y-4">
+                    <input type="radio" id="respGenitore" name="responsabile" value="sorvegliante" onclick="handleStep('2-bis', this.value)">
+                    <label for="respGenitore" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                            <strong class="text-lg text-gray-800">Genitore/Sorvegliante a bordo</strong>
+                            <p class="text-gray-600">Sul veicolo è presente un genitore o altra persona tenuta alla sorveglianza (non il conducente).</p>
+                        </div>
+                    </label>
+                     <input type="radio" id="respConducente" name="responsabile" value="conducente" onclick="handleStep('2-bis', this.value)">
+                    <label for="respConducente" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                            <strong class="text-lg text-gray-800">Solo il Conducente</strong>
+                            <p class="text-gray-600">Il conducente è l'unico adulto responsabile a bordo.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Step 3: Tipo Violazione -->
+            <div id="step-3" class="step hidden">
+                <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Fase 5: Qual è la violazione specifica?</h2>
+                <div class="space-y-4">
+                    <button class="choice-button w-full p-4 border rounded-lg text-left" onclick="handleStep(3, 'mancato_uso')">
+                        <strong class="text-lg text-gray-800">Mancato Uso del Dispositivo</strong>
+                        <p class="text-gray-600">La cintura/seggiolino non è allacciata/o.</p>
+                    </button>
+                    <button class="choice-button w-full p-4 border rounded-lg text-left" onclick="handleStep(3, 'alterazione')">
+                        <strong class="flex items-center text-lg text-gray-800">
+                            Alterazione/Uso Scorretto
+                            <span class="info-icon !bg-blue-500 ml-auto" onclick="event.stopPropagation(); showInfoModal('crsCheck')">i</span>
+                        </strong>
+                        <p class="text-gray-600">Es. mollette, cintura sotto il braccio, seggiolino non idoneo.</p>
+                    </button>
+                    <button class="choice-button w-full p-4 border rounded-lg text-left" onclick="handleStep(3, 'antiabbandono')">
+                        <strong class="text-lg text-gray-800">Mancato Uso Dispositivo Antiabbandono</strong>
+                        <p class="text-gray-600">Bambino < 4 anni trasportato senza il dispositivo attivo.</p>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 4 (Conducente): Recidiva -->
+            <div id="step-4" class="step hidden">
+                 <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Fase Finale: Circostanze Aggiuntive</h2>
+                 <div class="p-4 bg-gray-50 border rounded-lg">
+                    <label class="font-semibold text-gray-800 flex items-center">
+                        Recidiva nel biennio?
+                        <span class="info-icon" onclick="showInfoModal('recidiva')">i</span>
+                    </label>
+                    <p class="text-sm text-gray-500 mb-3">Il conducente ha commesso la stessa violazione negli ultimi 2 anni?</p>
+                    <div class="flex gap-4">
+                        <button class="w-full py-3 px-4 rounded-lg bg-red-100 text-red-700 font-bold border border-red-200 hover:bg-red-200" onclick="handleStep(4, 'recidiva_si')">SÌ</button>
+                        <button class="w-full py-3 px-4 rounded-lg bg-green-100 text-green-700 font-bold border border-green-200 hover:bg-green-200" onclick="handleStep(4, 'recidiva_no')">NO</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flusso Veicolo Storico -->
+            <div id="step-storico-1" class="step hidden">
+                <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Veicolo Storico: C'è un minore a bordo?</h2>
+                <div class="space-y-4">
+                    <button class="choice-button w-full p-4 border rounded-lg text-left" onclick="handleStep('storico-1', 'no')">
+                        <strong class="text-lg text-green-700">No, solo adulti</strong>
+                        <p class="text-gray-600">L'obbligo di indossare le cinture non sussiste. Nessuna violazione.</p>
+                    </button>
+                    <button class="choice-button w-full p-4 border rounded-lg text-left" onclick="handleStep('storico-1', 'si')">
+                        <strong class="text-lg text-red-700">Sì, c'è un minore</strong>
+                        <p class="text-gray-600">Procedi per verificare il rispetto delle norme specifiche.</p>
+                    </button>
+                </div>
+            </div>
+
+            <div id="step-storico-2" class="step hidden">
+                 <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Veicolo Storico: Età del minore?</h2>
+                 <div class="space-y-4">
+                    <input type="radio" id="etaMinoreUnder3" name="etaMinoreStorico" value="under3" onclick="handleStep('storico-2', this.value)">
+                    <label for="etaMinoreUnder3" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                            <strong class="text-lg text-gray-800">Età inferiore a 3 anni</strong>
+                            <p class="text-gray-600">Il loro trasporto è sempre vietato su questi veicoli.</p>
+                        </div>
+                    </label>
+                    <input type="radio" id="etaMinoreOver3" name="etaMinoreStorico" value="over3" onclick="handleStep('storico-2', this.value)">
+                    <label for="etaMinoreOver3" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                            <strong class="text-lg text-gray-800">Età pari o superiore a 3 anni</strong>
+                            <p class="text-gray-600">Il loro trasporto è consentito solo a determinate condizioni.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+             <div id="step-storico-3" class="step hidden">
+                 <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Veicolo Storico: Dove è seduto il minore (>3 anni)?</h2>
+                 <div class="space-y-4">
+                    <input type="radio" id="postoPosteriore" name="postoMinore" value="posteriore" onclick="handleStep('storico-3', this.value)">
+                    <label for="postoPosteriore" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                            <strong class="text-lg text-green-700">Sedile Posteriore</strong>
+                            <p class="text-gray-600">Corretto. Nessuna violazione.</p>
+                        </div>
+                    </label>
+                    <input type="radio" id="postoAnteriore" name="postoMinore" value="anteriore" onclick="handleStep('storico-3', this.value)">
+                    <label for="postoAnteriore" class="radio-label p-4 border rounded-lg flex items-center">
+                        <div>
+                            <strong class="text-lg text-red-700">Sedile Anteriore</strong>
+                            <p class="text-gray-600">Procedi a verificare la statura.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+             <div id="step-storico-4" class="step hidden">
+                 <h2 class="step-title text-xl font-bold text-gray-700 pb-2 mb-4">Veicolo Storico: Statura del minore (>1.50m)?</h2>
+                 <div class="p-4 bg-gray-50 border rounded-lg">
+                    <label class="font-semibold text-gray-800 flex items-center">
+                        Il minore seduto anteriormente ha una statura SUPERIORE a 1,50 m?
+                    </label>
+                    <div class="flex gap-4 mt-3">
+                        <button class="w-full py-3 px-4 rounded-lg bg-green-100 text-green-700 font-bold border border-green-200 hover:bg-green-200" onclick="handleStep('storico-4', 'si')">SÌ (> 1.50m)</button>
+                        <button class="w-full py-3 px-4 rounded-lg bg-red-100 text-red-700 font-bold border border-red-200 hover:bg-red-200" onclick="handleStep('storico-4', 'no')">NO (&#8804; 1.50m)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-container"></div>
+        <button id="resetButton" onclick="location.reload()" class="hidden w-full mt-6 bg-gray-700 hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-transform hover:scale-105">Nuovo Accertamento</button>
+    </div>
+    
+    <!-- Modals -->
+    <div id="infoModal" class="modal"><div class="modal-content"><span class="close-button" onclick="this.parentElement.parentElement.style.display = 'none'">&times;</span><h4 class="text-xl font-bold mb-4" id="info-title"></h4><div id="info-body" class="modal-body"></div></div></div>
+    
+    <script>
+        // Registrazione Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js').then(reg => {
+                    console.log('Service worker registrato con successo.', reg);
+                }).catch(err => {
+                    console.log('Registrazione service worker fallita: ', err);
+                });
+            });
+        }
+        
+        const state = {};
+
+        const infoData = {
+             proprietarioObbligato: {
+                title: 'Obbligato in Solido (Art. 196 CdS)',
+                text: `Quando il conducente non è il proprietario del veicolo, il proprietario è "obbligato in solido" al pagamento della sanzione pecuniaria.\n\n**Procedura Operativa:**\nIl verbale di contestazione deve essere notificato entro 90 giorni anche al proprietario del veicolo. Questo garantisce che, in caso di mancato pagamento da parte del trasgressore, l'amministrazione possa rivalersi sul proprietario.`
+            },
+            veicoliCommerciali: {
+                title: 'Note per Veicoli Commerciali e Autobus',
+                text: `Per i veicoli delle categorie M2, M3 (autobus e minibus) e N1, N2, N3 (trasporto merci) dotati di cinture, l'obbligo di utilizzo è esteso a tutti gli occupanti.\n\n**Note Specifiche:**\n- **Autobus (M2, M3):** Il conducente o l'accompagnatore deve informare i passeggeri dell'obbligo di utilizzare le cinture tramite sistemi audiovisivi o appositi pittogrammi ben visibili su ogni sedile. La violazione di questo obbligo informativo è a carico del vettore.`
+            },
+            responsabilitaMinore: {
+                title: 'Albero Decisionale Responsabilità Minore',
+                text: `L'individuazione del responsabile segue una logica a cascata:\n\n1.  È presente sul veicolo un genitore/tutore? \n    -> SÌ: La responsabilità (e la sanzione pecuniaria) è sua. Nessuna decurtazione punti.\n\n2.  È presente un'altra persona maggiorenne cui il minore è affidato?\n    -> SÌ: La responsabilità è di questa persona. Nessuna decurtazione punti.\n\n3.  Se NO a entrambi i punti precedenti:\n    -> La responsabilità ricade interamente sul CONDUCENTE (sanzione pecuniaria + 5 punti).`
+            },
+            recidiva: {
+                title: 'Recidiva e Ritiro Patente (Art. 172, c. 10)',
+                text: `Quando viene accertata la recidiva nel biennio per una violazione che prevede la decurtazione di punti (es. guida senza cintura), si applica la sanzione accessoria della SOSPENSIONE DELLA PATENTE DI GUIDA da 15 giorni a 2 mesi.\n\n**Procedura Operativa:**\nL'agente accertatore deve procedere al **RITIRO IMMEDIATO** della patente di guida del trasgressore. Il documento viene trasmesso alla Prefettura competente che emetterà il provvedimento di sospensione.`
+            },
+            posizioneGaranzia: {
+                title: 'Posizione di Garanzia del Conducente',
+                text: 'Il conducente ha un dovere attivo di vigilanza sulla sicurezza dei passeggeri. Deve esigere che indossino la cintura prima e durante la marcia. In caso di rifiuto, deve interrompere il viaggio. L\'omissione di questa vigilanza è fondamentale anche in ambito penale in caso di sinistro (es. omicidio stradale).'
+            },
+            esenzioni: {
+                title: 'Principali Casi di Esenzione (Art. 172, c. 8)',
+                text: `L'obbligo non si applica a determinate categorie, a condizione che la funzione venga esercitata al momento del controllo. Verificare sempre con rigore la sussistenza delle condizioni.<ul class='list-disc list-inside space-y-2 mt-4'><li><strong>Forze di Polizia, Polizia Locale, Servizi Sanitari:</strong> SOLO durante l'espletamento di un servizio di emergenza documentabile.</li><li><strong>Persone con patologie o donne in gravidanza a rischio:</strong> Devono esibire una certificazione medica specifica che attesti il rischio e rechi il simbolo previsto dalla direttiva UE.</li><li><strong>Istruttori di guida:</strong> Solamente durante la lezione pratica di guida.</li><li><strong>Addetti a servizi di vigilanza e scorta.</strong></li><li><strong>Operatori ecologici e di raccolta rifiuti.</strong></li></ul>`
+            },
+            veicoloStorico: {
+                title: 'Veicoli Storici sprovvisti di Cinture (Art. 172, c. 3)',
+                text: `Se un veicolo è immatricolato in un'epoca in cui le cinture non erano obbligatorie e non ne è mai stato dotato, l'obbligo di utilizzo non sussiste per gli occupanti.\n\nTuttavia, vigono regole ferree per il trasporto di minori:\n\n- **Bambini fino a 3 anni:** Il loro trasporto è **SEMPRE VIETATO**.\n\n- **Bambini sopra i 3 anni (<1.50m):** Possono viaggiare **SOLO SUI SEDILI POSTERIORI**.\n\nLa violazione di queste norme è sanzionata dal comma 10 (multa e 5 punti al conducente).`
+            },
+            concorsoFormale: {
+                title: 'Concorso Formale di Violazioni (Art. 8, L. 689/81)',
+                text: `Si ha concorso formale quando una persona, con una sola azione od omissione, viola diverse disposizioni di legge o commette più violazioni della stessa disposizione.\n\n**Procedura Operativa:**\n1.  **Verbale Unico:** Si redige un solo verbale che descrive tutte le violazioni commesse.\n2.  **Sanzione Pecuniaria:** Si applica la sanzione prevista per la violazione più grave, aumentata fino al triplo. La scelta dell'aumento è discrezionale dell'agente in base alla gravità del fatto.\n3.  **Decurtazione Punti:** I punti di decurtazione previsti per ogni singola violazione **si sommano** (fino al massimo consentito dalla legge).\n\n**Esempio:** Conducente senza cintura (5 punti) che trasporta un minore non assicurato (5 punti). Sanzione pecuniaria: da €83 a €332 (la più grave) aumentata. Decurtazione punti: 5 + 5 = 10 punti.`
+            },
+            crsCheck: {
+                title: 'Guida Rapida al Controllo Seggiolini (CRS)',
+                text: `Un seggiolino è inadeguato se non è conforme, non è adatto al bambino o è installato male. Ecco una guida rapida per la verifica su strada.\n\n1️⃣ STEP 1: TROVA L'ETICHETTA ARANCIONE\nÈ l'etichetta di omologazione. Contiene tutte le informazioni essenziali.\n\n2️⃣ STEP 2: RICONOSCI LO STANDARD\nConfronta le due normative principali:\n\n🔵 STANDARD ECE R44/04 (Basato sul PESO)\n✅ Classificazione in Gruppi per KG (es. Gr. 1: 9-18 kg).\n✅ Senso contrario alla marcia obbligatorio fino a 9 KG.\n\n🟢 STANDARD ECE R129 / i-Size (Basato sull'ALTEZZA)\n✅ Classificazione per CM (es. 40-87 cm).\n✅ Senso contrario alla marcia obbligatorio fino a 15 MESI.\n✅ Standard di sicurezza superiori (es. test d'impatto laterale).\n\n3️⃣ STEP 3: CHECKLIST DI CONTROLLO\nUsa questi tre punti per la verifica finale:\n- [ ] CONFORMITÀ: Il peso o l'altezza del bambino rientrano nel range indicato sull'etichetta?\n- [ ] ORIENTAMENTO: Il seggiolino è montato nel senso di marcia corretto per l'età/peso del bambino?\n- [ ] INSTALLAZIONE: È ancorato saldamente al sedile, senza oscillazioni eccessive?\n\nSe anche solo uno di questi controlli ha esito negativo, si configura la violazione per USO SCORRETTO (Art. 172, comma 11).`
+            }
+        };
+
+        function showInfoModal(key) {
+            const data = infoData[key];
+            if (data) {
+                document.getElementById('info-title').textContent = data.title;
+                document.getElementById('info-body').innerHTML = data.text;
+                document.getElementById('infoModal').style.display = 'flex';
+            }
+        }
+
+        function handleStep(currentStep, value) {
+            state[`step${currentStep}`] = value;
+            const allSteps = document.querySelectorAll('.step');
+            allSteps.forEach(s => s.classList.add('hidden'));
+
+            let nextStepId = '';
+
+            switch (`${currentStep}-${value}`) {
+                case '0-autovettura':
+                case '0-commerciale':
+                    nextStepId = 'step-0-bis';
+                    break;
+                case '0-storico':
+                     nextStepId = 'step-storico-1';
+                    break;
+                case '0-bis-si':
+                    state.conducenteIsProprietario = true;
+                    nextStepId = 'step-1';
+                    break;
+                case '0-bis-no':
+                     state.conducenteIsProprietario = false;
+                    nextStepId = 'step-1';
+                    break;
+                case '1-conducente':
+                    state.soggetto = 'conducente';
+                    nextStepId = 'step-3';
+                    break;
+                case '1-passeggero':
+                    nextStepId = 'step-2';
+                    break;
+                case '2-maggiorenne':
+                    state.soggetto = 'passeggero_maggiorenne';
+                    nextStepId = 'step-3';
+                    break;
+                case '2-minorenne':
+                    state.soggetto = 'passeggero_minorenne';
+                    nextStepId = 'step-2-bis';
+                    break;
+                case '2-bis-sorvegliante':
+                    state.responsabile = 'sorvegliante';
+                    nextStepId = 'step-3';
+                    break;
+                case '2-bis-conducente':
+                    state.responsabile = 'conducente';
+                    nextStepId = 'step-3';
+                    break;
+                case '3-mancato_uso':
+                case '3-alterazione':
+                case '3-antiabbandono':
+                    state.violazione = value;
+                    if (state.soggetto === 'conducente' || (state.soggetto === 'passeggero_minorenne' && state.responsabile === 'conducente')) {
+                       nextStepId = 'step-4';
+                    } else {
+                        calculate();
+                    }
+                    break;
+                case '4-recidiva_si':
+                    state.recidiva = true;
+                    calculate();
+                    break;
+                case '4-recidiva_no':
+                    state.recidiva = false;
+                    calculate();
+                    break;
+
+                // Flusso veicolo storico
+                case 'storico-1-no':
+                     showResult({ titolo: 'Nessuna Violazione', testoVerbale: `Su veicolo storico sprovvisto di cinture all'origine, il trasporto di soli adulti non configura violazione dell'art. 172 CdS.`, isInfo: true });
+                     return;
+                case 'storico-1-si':
+                    nextStepId = 'step-storico-2';
+                    break;
+                case 'storico-2-under3':
+                    calculateStorico('under3');
+                    break;
+                case 'storico-2-over3':
+                    nextStepId = 'step-storico-3';
+                    break;
+                 case 'storico-3-posteriore':
+                     showResult({ titolo: 'Nessuna Violazione', testoVerbale: `Il trasporto di minore di età superiore a 3 anni sul sedile posteriore di un veicolo storico senza cinture è conforme all'art. 172, c. 3 CdS.`, isInfo: true });
+                     return;
+                case 'storico-3-anteriore':
+                    nextStepId = 'step-storico-4';
+                    break;
+                case 'storico-4-si':
+                    showResult({ titolo: 'Nessuna Violazione', testoVerbale: `Il trasporto di minore di età superiore a 3 anni e statura superiore a 1,50m sul sedile anteriore di un veicolo storico senza cinture è conforme all'art. 172, c. 3 CdS.`, isInfo: true });
+                    return;
+                case 'storico-4-no':
+                    calculateStorico('over3_anteriore');
+                    break;
+            }
+
+            if (nextStepId) {
+                document.getElementById(nextStepId).classList.remove('hidden');
+            }
+        }
+        
+        function calculateStorico(tipoViolazione) {
+            let testoVerbale = '';
+            if (tipoViolazione === 'under3') {
+                testoVerbale = `Conducente di veicolo sprovvisto all'origine di sistemi di ritenuta, trasportava un minore di anni 3, violando il divieto di cui all'art. 172, comma 3 del CdS. La violazione è sanzionata ai sensi del comma 10 del medesimo articolo.`;
+            } else { // over3_anteriore
+                testoVerbale = `Conducente di veicolo sprovvisto all'origine di sistemi di ritenuta, trasportava sul sedile anteriore un minore di età superiore a 3 anni e statura inferiore a 1,50 m, violando la prescrizione di cui all'art. 172, comma 3 del CdS. La violazione è sanzionata ai sensi del comma 10 del medesimo articolo.`;
+            }
+
+            const result = {
+                titolo: `Violazione Art. 172, c. 3 e 10, CdS`,
+                responsabilePagamento: 'Conducente',
+                responsabilePunti: 'Conducente',
+                sanzionePecuniaria: 'da € 83 a € 332',
+                decurtazionePunti: 5,
+                sanzioniAccessorie: 'Sospensione patente per recidiva nel biennio.',
+                testoVerbale
+            };
+            showResult(result);
+        }
+
+        function calculate() {
+            let result = {};
+            let responsabilePagamento = '', responsabilePunti = 'Nessuno';
+            let sanzionePecuniaria = 'da € 83 a € 332';
+            let decurtazionePunti = 0;
+            let sanzioniAccessorie = 'Nessuna.';
+            let testoVerbale = '';
+            
+            let codiceViolazione = (state.violazione === 'alterazione') ? 11 : 10;
+            if(state.violazione === 'antiabbandono') codiceViolazione = '10 (riferito a c. 1-bis)';
+            if(codiceViolazione === 11) sanzionePecuniaria = 'da € 41 a € 167';
+
+            if(state.soggetto === 'conducente') {
+                responsabilePagamento = 'Conducente';
+                responsabilePunti = 'Conducente';
+                decurtazionePunti = (state.violazione === 'antiabbandono') ? 5 : (codiceViolazione === 11 ? 5 : 5);
+                testoVerbale = `Il conducente del veicolo circolava senza fare uso della cintura di sicurezza di cui il veicolo è dotato ed efficiente.`;
+                if(state.violazione === 'alterazione') testoVerbale = `Il conducente, pur facendo uso del dispositivo di ritenuta, ne alterava il normale funzionamento mediante [descrivere l'azione, es: interposizione di una pinza blocca-cinghia].`;
+                if(state.violazione === 'antiabbandono') testoVerbale = `Il conducente, pur trasportando un bambino di età inferiore a quattro anni assicurato al sistema di ritenuta, ometteva di utilizzare l'apposito dispositivo di allarme antiabbandono.`;
+            } else if (state.soggetto === 'passeggero_maggiorenne') {
+                responsabilePagamento = 'Passeggero';
+                testoVerbale = `Passeggero trasportato sul sedile [anteriore destro / posteriore...], ometteva di fare uso della cintura di sicurezza. Il conducente ometteva di esigerne l'utilizzo. Si contesta la violazione al passeggero.`;
+                 if(state.violazione === 'alterazione') testoVerbale = `Il passeggero, pur facendo uso del dispositivo di ritenuta, ne alterava il normale funzionamento. Si contesta la violazione al passeggero.`;
+            } else if (state.soggetto === 'passeggero_minorenne') {
+                if(state.responsabile === 'sorvegliante') {
+                    responsabilePagamento = 'Persona tenuta alla sorveglianza';
+                    testoVerbale = `Passeggero minore non assicurato con sistema di ritenuta. Della violazione risponde il sig./la sig.ra [Nome Cognome], presente a bordo e tenuto/a alla sorveglianza, che ometteva di vigilare.`;
+                    if (state.violazione === 'alterazione') {
+                        testoVerbale = `Passeggero minore che utilizzava un sistema di ritenuta in modo alterato/scorretto. Della violazione risponde il sig./la sig.ra [Nome Cognome], presente a bordo e tenuto/a alla sorveglianza, che ometteva di vigilare.`;
+                    }
+                } else {
+                    responsabilePagamento = 'Conducente';
+                    responsabilePunti = 'Conducente';
+                    decurtazionePunti = (state.violazione === 'antiabbandono') ? 5 : 5;
+                    testoVerbale = `In qualità di conducente, trasportava un minore senza che questi facesse uso di idoneo sistema di ritenuta, omettendo di vigilare.`;
+                    if(state.violazione === 'alterazione') {
+                        testoVerbale = `In qualità di conducente, trasportava un minore che utilizzava un sistema di ritenuta in modo alterato/scorretto, omettendo di vigilare.`;
+                    }
+                    if(state.violazione === 'antiabbandono') {
+                        testoVerbale = `Il conducente, pur trasportando un bambino di età inferiore a quattro anni assicurato al sistema di ritenuta, ometteva di utilizzare l'apposito dispositivo di allarme antiabbandono.`;
+                    }
+                }
+            }
+            
+            if(state.recidiva === true && decurtazionePunti > 0 && codiceViolazione !== 11){
+                sanzioniAccessorie = 'Sospensione della patente da 15gg a 2 mesi. Si procede al ritiro immediato del documento di guida.';
+                testoVerbale += ` Si contesta altresì la recidiva nel biennio. Si applica la sanzione accessoria della sospensione della patente e si procede al ritiro immediato della stessa ai sensi dell'art. 216 CdS.`;
+            }
+
+            result = {
+                titolo: `Contestazione Art. 172, comma ${codiceViolazione}, CdS`,
+                responsabilePagamento,
+                responsabilePunti,
+                sanzionePecuniaria,
+                decurtazionePunti,
+                sanzioniAccessorie,
+                testoVerbale
+            };
+            
+            showResult(result);
+        }
+
+        function showResult(data) {
+            document.getElementById('wizard').classList.add('hidden');
+            document.getElementById('resetButton').classList.remove('hidden');
+            const container = document.getElementById('results-container');
+            
+            let contentHTML = '';
+            if(data.isInfo) {
+                contentHTML = `
+                <div class="result-box p-6 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg" style="display: block;">
+                    <h3 class="text-xl font-bold text-blue-800 mb-2">${data.titolo}</h3>
+                    <p class="text-blue-700">${data.testoVerbale}</p>
+                </div>`;
+            } else {
+                 contentHTML = `
+                <div class="result-box p-6 bg-gray-50 rounded-lg border" style="display: block;">
+                    <h3 class="text-2xl font-extrabold text-gray-800 mb-4">${data.titolo}</h3>
+                    
+                    <div class="space-y-5">
+                        <div>
+                            <h4 class="font-semibold text-gray-500 text-sm uppercase tracking-wider">Soggetto Responsabile</h4>
+                            <p class="text-lg text-gray-800">Pagamento: <span class="font-bold">${data.responsabilePagamento}</span></p>
+                            <p class="text-lg text-gray-800">Decurtazione Punti: <span class="font-bold">${data.responsabilePunti}</span></p>
+                        </div>
+                        <hr>
+                        <div>
+                            <h4 class="font-semibold text-gray-500 text-sm uppercase tracking-wider">Quadro Sanzionatorio</h4>
+                            <p class="text-lg text-gray-800">Sanzione Pecuniaria: <span class="font-bold text-red-600">${data.sanzionePecuniaria}</span></p>
+                            <p class="text-lg text-gray-800">Decurtazione Punti: <span class="font-bold text-red-600">${data.decurtazionePunti}</span></p>
+                            <p class="text-lg text-gray-800">Sanzioni Accessorie: <span class="font-bold">${data.sanzioniAccessorie}</span></p>
+                        </div>
+                        <hr>
+                        <div>
+                            <h4 class="font-semibold text-gray-500 text-sm uppercase tracking-wider">Dicitura per Verbale (S.P.V.)</h4>
+                            <p class="mt-1 p-3 bg-white border rounded-md text-gray-700 font-mono text-sm">${data.testoVerbale}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }
+
+            // Aggiunge la nota sul proprietario
+            if (state.conducenteIsProprietario === false && !data.isInfo) {
+                 contentHTML += `
+                    <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+                        <h4 class="font-bold text-blue-800 flex items-center">
+                            Adempimento Successivo: Notifica al Proprietario
+                            <span class="info-icon !bg-blue-600" onclick="showInfoModal('proprietarioObbligato')">i</span>
+                        </h4>
+                        <p class="text-blue-700 mt-2 text-sm">
+                            <strong>Ricorda:</strong> Poiché il conducente non è il proprietario, il verbale deve essere notificato anche al proprietario del veicolo quale <strong>obbligato in solido</strong> (Art. 196 CdS).
+                        </p>
+                    </div>
+                `;
+            }
+            
+            // Aggiunge la nota sul concorso formale se la violazione è del conducente
+            if (data.responsabilePunti === 'Conducente' && !data.isInfo) {
+                contentHTML += `
+                    <div class="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-r-lg">
+                        <h4 class="font-bold text-yellow-800 flex items-center">
+                            Nota Operativa: Concorso di Violazioni
+                            <span class="info-icon !bg-yellow-600" onclick="showInfoModal('concorsoFormale')">i</span>
+                        </h4>
+                        <p class="text-yellow-700 mt-2 text-sm">
+                            <strong>Attenzione:</strong> Se con la stessa azione il conducente ha commesso anche altre violazioni all'art. 172 (es. trasportava un passeggero minore non assicurato), si applica il principio del <strong>concorso formale</strong>.
+                            <br>In tal caso, si redige un <strong>verbale unico</strong> per tutte le infrazioni, applicando la sanzione pecuniaria per la violazione più grave aumentata fino al triplo. I punti si sommano.
+                        </p>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = contentHTML;
+        }
+    </script>
+</body>
+</html>
+
+
